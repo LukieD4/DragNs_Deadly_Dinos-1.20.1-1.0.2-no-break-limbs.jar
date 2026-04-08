@@ -1,0 +1,642 @@
+.inner public static {
+    name: Finish,
+    inner: net/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish,
+    outer: net/minecraftforge/event/entity/living/LivingEntityUseItemEvent
+}
+.inner public static {
+    name: Items,
+    inner: com/dragn0007/deadlydinos/util/DDDTags$Items,
+    outer: com/dragn0007/deadlydinos/util/DDDTags
+}
+.inner public static {
+    name: ConfigValue,
+    inner: net/minecraftforge/common/ForgeConfigSpec$ConfigValue,
+    outer: net/minecraftforge/common/ForgeConfigSpec
+}
+.inner public static {
+    name: BooleanValue,
+    inner: net/minecraftforge/common/ForgeConfigSpec$BooleanValue,
+    outer: net/minecraftforge/common/ForgeConfigSpec
+}
+.inner public static {
+    name: EntityInteract,
+    inner: net/minecraftforge/event/entity/player/PlayerInteractEvent$EntityInteract,
+    outer: net/minecraftforge/event/entity/player/PlayerInteractEvent
+}
+.inner public static interface abstract annotation {
+    name: EventBusSubscriber,
+    inner: net/minecraftforge/fml/common/Mod$EventBusSubscriber,
+    outer: net/minecraftforge/fml/common/Mod
+}
+.inner public static final enum {
+    name: Bus,
+    inner: net/minecraftforge/fml/common/Mod$EventBusSubscriber$Bus,
+    outer: net/minecraftforge/fml/common/Mod$EventBusSubscriber
+}
+.sourcefile "ForgeEvent.java"
+.visible-annotation net/minecraftforge/fml/common/Mod$EventBusSubscriber {
+    bus: .enum net/minecraftforge/fml/common/Mod$EventBusSubscriber$Bus FORGE
+}
+.super java/lang/Object
+.class public super com/dragn0007/deadlydinos/event/ForgeEvent {
+
+
+    .method public <init> ()V {
+        parameters: { this },
+        code: {
+        A: 
+            line 25
+            aload this
+            invokespecial java/lang/Object.<init> ()V
+            return 
+        B: 
+        }
+    }
+
+    .visible-annotation net/minecraftforge/eventbus/api/SubscribeEvent {}
+    .method public static onLivingEntityUseItem (Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish;)V {
+        parameters: { event },
+        code: {
+        A: 
+            line 29
+            new java/util/Random
+            dup 
+            invokespecial java/util/Random.<init> ()V
+            astore random
+        B: 
+            line 30
+            aload event
+            invokevirtual net/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish.getEntity ()Lnet/minecraft/world/entity/LivingEntity;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_9236_ ()Lnet/minecraft/world/level/Level;
+            astore level
+        C: 
+            line 31
+            aload event
+            invokevirtual net/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish.getEntity ()Lnet/minecraft/world/entity/LivingEntity;
+            astore entity
+        D: 
+            line 32
+            aload event
+            invokevirtual net/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish.getItem ()Lnet/minecraft/world/item/ItemStack;
+            astore stack
+        E: 
+            line 34
+            aload level
+            getfield net/minecraft/world/level/Level.f_46443_ Z
+            ifne L
+        F: 
+            line 35
+            aload stack
+            getstatic com/dragn0007/deadlydinos/util/DDDTags$Items.RAW_MEATS Lnet/minecraft/tags/TagKey;
+            invokevirtual net/minecraft/world/item/ItemStack.m_204117_ (Lnet/minecraft/tags/TagKey;)Z
+            ifeq L
+            aload random
+            invokevirtual java/util/Random.nextDouble ()D
+            getstatic com/dragn0007/deadlydinos/util/DeadlyDinosCommonConfig.RAW_MEAT_PARASITE_CHANCE Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue;
+            invokevirtual net/minecraftforge/common/ForgeConfigSpec$ConfigValue.get ()Ljava/lang/Object;
+            checkcast java/lang/Double
+            invokevirtual java/lang/Double.doubleValue ()D
+            dcmpl 
+            iflt L
+            getstatic com/dragn0007/deadlydinos/util/DeadlyDinosCommonConfig.ILLNESS_EFFECTS Lnet/minecraftforge/common/ForgeConfigSpec$BooleanValue;
+            invokevirtual net/minecraftforge/common/ForgeConfigSpec$BooleanValue.get ()Ljava/lang/Object;
+            checkcast java/lang/Boolean
+            invokevirtual java/lang/Boolean.booleanValue ()Z
+            ifeq L
+        G: 
+            line 36
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.TAENIASIS Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifne I
+        H: 
+            line 37
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.TAENIASIS Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            iconst_m1 
+            iconst_0 
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+            goto L
+        I: 
+            line 39
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.TAENIASIS Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19564_ ()I
+            istore amp
+        J: 
+            line 40
+            iload amp
+            iconst_3 
+            if_icmpge L
+        K: 
+            line 41
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.TAENIASIS Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            iconst_m1 
+            iload amp
+            iconst_1 
+            iadd 
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        L: 
+            line 46
+            return 
+        M: 
+        }
+    }
+
+    .visible-annotation net/minecraftforge/eventbus/api/SubscribeEvent {}
+    .method public static onLivingEntityTakeFallDamage (Lnet/minecraftforge/event/entity/living/LivingDamageEvent;)V {
+    	parameters: { event },
+    	code: {
+    	A:
+        	return
+    	}
+    }
+
+    .visible-annotation net/minecraftforge/eventbus/api/SubscribeEvent {}
+    .method public static onPlayerWakeAfterInjury (Lnet/minecraftforge/event/entity/player/PlayerWakeUpEvent;)V {
+        parameters: { event },
+        code: {
+        A: 
+            line 206
+            aload event
+            invokevirtual net/minecraftforge/event/entity/player/PlayerWakeUpEvent.getEntity ()Lnet/minecraft/world/entity/player/Player;
+            invokevirtual net/minecraft/world/entity/player/Player.m_9236_ ()Lnet/minecraft/world/level/Level;
+            astore level
+        B: 
+            line 207
+            aload event
+            invokevirtual net/minecraftforge/event/entity/player/PlayerWakeUpEvent.getEntity ()Lnet/minecraft/world/entity/player/Player;
+            astore entity
+        C: 
+            line 208
+            aload level
+            getfield net/minecraft/world/level/Level.f_46443_ Z
+            ifne AP
+        D: 
+            line 209
+            aload entity
+            instanceof net/minecraft/world/entity/player/Player
+            ifeq AP
+            aload entity
+            checkcast net/minecraft/world/entity/player/Player
+            astore player
+        E: 
+            line 210
+            aload player
+            invokevirtual net/minecraft/world/entity/player/Player.m_36318_ ()I
+            istore slept
+        F: 
+            line 211
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.CONCUSSION Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq Z
+            iload slept
+            bipush 80
+            if_icmplt Z
+        G: 
+            line 212
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.CONCUSSION Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19564_ ()I
+            istore amp
+        H: 
+            line 213
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.CONCUSSION Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            istore duration
+        I: 
+            line 214
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.CONCUSSION Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        J: 
+            line 215
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.CONCUSSION Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            iload duration
+            iload duration
+            iconst_3 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        K: 
+            line 217
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19613_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq N
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19613_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne N
+        L: 
+            line 218
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19613_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        M: 
+            line 219
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19613_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_3 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        N: 
+            line 221
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19604_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq Q
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19604_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne Q
+        O: 
+            line 222
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19604_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        P: 
+            line 223
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19604_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_3 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        Q: 
+            line 225
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19590_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq T
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19590_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne T
+        R: 
+            line 226
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19590_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        S: 
+            line 227
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19590_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_3 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        T: 
+            line 229
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq W
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne W
+        U: 
+            line 230
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        V: 
+            line 231
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_3 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        W: 
+            line 233
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19610_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq Z
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19610_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne Z
+        X: 
+            line 234
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19610_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        Y: 
+            line 235
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19610_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_3 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        Z: 
+            line 238
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_LEG Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq AH
+            iload slept
+            bipush 80
+            if_icmplt AH
+        AA: 
+            line 239
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_LEG Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19564_ ()I
+            istore amp
+        AB: 
+            line 240
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_LEG Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            istore duration
+        AC: 
+            line 241
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_LEG Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        AD: 
+            line 242
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_LEG Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            iload duration
+            iload duration
+            iconst_4 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        AE: 
+            line 244
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq AH
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne AH
+        AF: 
+            line 245
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        AG: 
+            line 246
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19597_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_4 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        AH: 
+            line 249
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_ARM Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq AP
+            iload slept
+            bipush 80
+            if_icmplt AP
+        AI: 
+            line 250
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_ARM Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19564_ ()I
+            istore amp
+        AJ: 
+            line 251
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_ARM Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            istore duration
+        AK: 
+            line 252
+            aload entity
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_ARM Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        AL: 
+            line 253
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic com/dragn0007/deadlydinos/effects/DDDEffects.BROKEN_ARM Lnet/minecraftforge/registries/RegistryObject;
+            invokevirtual net/minecraftforge/registries/RegistryObject.get ()Ljava/lang/Object;
+            checkcast net/minecraft/world/effect/MobEffect
+            iload duration
+            iload duration
+            iconst_4 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        AM: 
+            line 255
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19599_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21023_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            ifeq AP
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19599_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21124_ (Lnet/minecraft/world/effect/MobEffect;)Lnet/minecraft/world/effect/MobEffectInstance;
+            invokevirtual net/minecraft/world/effect/MobEffectInstance.m_19557_ ()I
+            iload duration
+            if_icmpne AP
+        AN: 
+            line 256
+            aload entity
+            getstatic net/minecraft/world/effect/MobEffects.f_19599_ Lnet/minecraft/world/effect/MobEffect;
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_21195_ (Lnet/minecraft/world/effect/MobEffect;)Z
+            pop 
+        AO: 
+            line 257
+            aload entity
+            new net/minecraft/world/effect/MobEffectInstance
+            dup 
+            getstatic net/minecraft/world/effect/MobEffects.f_19599_ Lnet/minecraft/world/effect/MobEffect;
+            iload duration
+            iload duration
+            iconst_4 
+            idiv 
+            isub 
+            iload amp
+            iconst_1 
+            iconst_0 
+            iconst_1 
+            invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/world/effect/MobEffect;IIZZZ)V
+            invokevirtual net/minecraft/world/entity/LivingEntity.m_7292_ (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+            pop 
+        AP: 
+            line 262
+            return 
+        AQ: 
+        }
+    }
+
+}
